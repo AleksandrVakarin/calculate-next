@@ -1,64 +1,57 @@
+import Contacts from "@/components/Contacts";
 import Image from "next/image";
+import data from "@/app/data/data.json";
+import Prices from "@/components/Prices";
+import Link from "next/link";
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
+    <div className="grid grid-rows-[5px_1fr_5px] items-center justify-items-center min-h-screen p-1 pb-5 gap-6 sm:p-4 font-[family-name:var(--font-geist-sans)]">
+      {/* Фоновое изображение с затемнением */}
+      <div className="fixed inset-0 -z-10"> {/* fixed вместо absolute для полного покрытия */}
         <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
+          src="/images/Electrical-Works.jpg"
+          alt="Фоновое изображение"
+          fill
+          className="object-cover"
+          quality={75}
           priority
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+        <div className="absolute inset-0 bg-black/80"></div> {/* Затемнение */}
+      </div>
+      
+      <main className="flex flex-col gap-[20px] row-start-2 items-start sm:items-center backdrop-blur-sm p-2">
+        <Image
+          className="invert color-yellow-400"
+          src="/vercel.svg"
+          alt="Логотип"
+          width={60}
+          height={0}
+          style={{ height: 'auto', width: '12%' }}
+          priority
+        />
+        <div className="h-1 w-20 bg-yellow-400 mx-auto rounded-full"></div>
+        
+        {/* Список услуг */}
+        {/* {data.services.map((service, index) => (
+          <h2 
+            key={index}
+            className="text-xl font-[family-name:var(--font-geist-mono)] mt-1"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            {service}
+          </h2>
+        ))} */}
+        <Link href={'/single-vertical-grounding'} className="hover:text-yellow-400"><h2 className="text-xl font-[family-name:var(--font-geist-mono)] mt-1">Одиночный вертикальный заземлитель</h2></Link>
+        <Link href={'/single-horizontal-grounding'} className="hover:text-yellow-400"><h2 className="text-xl font-[family-name:var(--font-geist-mono)] mt-1">Одиночный горизонтальный заземлитель</h2></Link>
+        <Link href={'/example'} className="hover:text-yellow-400"><h2 className="text-xl font-[family-name:var(--font-geist-mono)] mt-1">Пример расчета</h2></Link>
+        <Link href={'/instalation'} className="hover:text-yellow-400"><h2 className="text-xl font-[family-name:var(--font-geist-mono)] mt-1">Установка заземлений</h2></Link>
+        
+        {/* <h3 className="text-lg mt-1">{data.guarantee}</h3> */}
+        <div className="flex gap-4 items-center flex-col mb-2 sm:flex-row">
+          <Contacts />
         </div>
+        <Prices />
+        <h4 className="text-lg mt-1">В случае согласования работ выезд с осмотром бесплатный!</h4>
       </main>
     </div>
   );
